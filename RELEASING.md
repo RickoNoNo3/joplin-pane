@@ -44,18 +44,22 @@ npm run version:tag
 git push origin main "v$(node -p "require('./package.json').version")"
 ```
 
-推送 `v*` 标签会触发 `.github/workflows/release.yml`：自动执行 `npm run version:check`、运行测试、构建 Windows / macOS / Linux 安装包与 `joplin-panes.tgz`、生成 `SHA256SUMS.txt`，并创建待审核的 **GitHub Release 草稿（Draft）**。
+推送 `v*` 标签会触发 `.github/workflows/release.yml`：自动执行 `npm run version:check`、运行测试、构建 Windows / macOS / Linux 安装包与同一份 `joplin-panes.tgz`、生成 `SHA256SUMS.txt`，并上传至待审核的 **GitHub Release 草稿（Draft）**。
 
-### 4. 核对并公开 Release
+### 4. 核对并公开 Release（自动触发 npm 发布）
 
-1. 打开仓库的 [GitHub Releases](https://github.com/RickoNoNo3/joplin-pane/releases) 页面，检查草稿中的各平台产物与发布说明。
-2. 确认无误后点击 **Publish release** 正式公开（`releases/latest` 与 `releases/latest/download/joplin-panes.tgz` 随之生效）。
+1. 打开仓库的 [GitHub Releases](https://github.com/RickoNoNo3/joplin-pane/releases) 页面，检查草稿中的各平台产物、`joplin-panes.tgz`、`SHA256SUMS.txt` 与发布说明。
+2. 确认无误后点击 **Publish release** 公开正式版本（`releases/latest` 随之生效）。
+3. 公开正式 Release 后会自动触发 `.github/workflows/npm-publish.yml`（勾选为 `prerelease` 的版本自动跳过）：工作流从该 Release 下载同一份 `joplin-panes.tgz` 与 `SHA256SUMS.txt`，校验版本标签、SHA-256 摘要及包内 `package.json` 元数据，随后通过 **npm Trusted Publishing（OIDC）** 自动执行 `npm publish ./release-assets/joplin-panes.tgz --access public --provenance`。
 
 ---
 
-## 手动发布到 npm（可选）
+## npm Trusted Publishing 与手动发布说明
 
-如需将版本同步发布至 npm 官方注册表，可在本地构建归档包并登录 npm 后手动发布：
+- **一次性 OIDC 绑定（无 Token 存储）**：`1.0.0` 首发版本通过本地手动发布建立 `joplin-panes` 包；后续在 npm 平台的 `joplin-panes` 包设置中一次性绑定 GitHub 仓库 `RickoNoNo3/joplin-pane` 与工作流文件 `npm-publish.yml`（绑定需维护者本人完成 2FA 验证）。发包全程依赖 GitHub OIDC，不在 GitHub 存储任何 npm token。
+- **避免同版本重复发布**：常规发版直接由公开正式 GitHub Release 触发 Action 发布，切勿对同一版本同时执行本地手动 `npm publish` 与 Action 自动发布。
+
+仅在特殊排障需绕过 Action 时，才在本地构建并手动发布：
 
 ```sh
 npm run package:npm
