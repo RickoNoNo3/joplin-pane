@@ -3,9 +3,10 @@
   <h1>JoplinPanes</h1>
   <p><strong>把 Joplin 笔记铺满桌面 —— 可拖拽分栏、在预览里直接勾选待办的多面板工作台</strong></p>
   <p>
+    🌐 <strong>简体中文</strong> &nbsp;|&nbsp; <a href="README_EN.md"><strong>English README →</strong></a>
+  </p>
+  <p>
     <a href="https://github.com/RickoNoNo3/joplin-pane/releases/latest"><strong>下载最新版（GitHub Releases）</strong></a>
-    ·
-    <a href="README_EN.md"><strong>English</strong></a>
     <br>
     <sub>Windows x64 (<code>.exe</code>) · macOS Apple Silicon (<code>arm64.dmg</code>) · macOS Intel (<code>x64.dmg</code>) · Linux x86_64 (<code>.AppImage</code>)</sub>
   </p>

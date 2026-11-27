@@ -3,9 +3,10 @@
   <h1>JoplinPanes</h1>
   <p><strong>Spread your Joplin notes across the desktop — a multi-pane workspace with drag-and-drop splits and interactive preview checklists</strong></p>
   <p>
+    🌐 <a href="README.md"><strong>简体中文 README</strong></a> &nbsp;|&nbsp; <strong>English</strong>
+  </p>
+  <p>
     <a href="https://github.com/RickoNoNo3/joplin-pane/releases/latest"><strong>Download Latest Release (GitHub Releases)</strong></a>
-    ·
-    <a href="README.md"><strong>简体中文</strong></a>
     <br>
     <sub>Windows x64 (<code>.exe</code>) · macOS Apple Silicon (<code>arm64.dmg</code>) · macOS Intel (<code>x64.dmg</code>) · Linux x86_64 (<code>.AppImage</code>)</sub>
   </p>
