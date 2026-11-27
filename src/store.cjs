@@ -1,0 +1,5 @@
+const fs=require('node:fs');const path=require('node:path');const os=require('node:os');const L=require('./model.cjs');
+function configDir(platform=process.platform,home=os.homedir()){return platform==='win32'?path.join(home,'AppData','LocalLow','JoplinPanes'):path.join(home,'.config','JoplinPanes')}
+const defaults=()=>({language:'system',apiUrl:'http://127.0.0.1:41184',token:'',alwaysOnTop:false,closeToTray:false,autostart:false,autoSync:false,syncMinutes:5,appearance:'system',density:'comfortable',toolbarPosition:null,favorites:[],layout:L.leaf(),notes:{},bounds:{width:1200,height:800}});
+class Store{constructor(dir){this.dir=dir;fs.mkdirSync(dir,{recursive:true,mode:0o700});this.file=path.join(dir,'settings.json');this.data=defaults();if(fs.existsSync(this.file)){try{Object.assign(this.data,JSON.parse(fs.readFileSync(this.file,'utf8')))}catch(e){throw require('./i18n.js').error('configReadFailed',{path:this.file})}}}save(){const temp=this.file+'.tmp';fs.writeFileSync(temp,JSON.stringify(this.data,null,2),{mode:0o600});fs.renameSync(temp,this.file)}}
+module.exports={Store,configDir,defaults};

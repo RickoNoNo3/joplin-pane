@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 324" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c7568"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f6d63"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Background -->
+  <rect x="0" y="0" width="880" height="324" rx="12" fill="#e9efec" stroke="#c8d6ce" stroke-width="1.5"/>
+
+  <!-- ================= LEFT NODE: JOPLINPANES WORKSPACE ================= -->
+  <g transform="translate(20, 20)">
+    <rect x="0" y="0" width="228" height="284" rx="8" fill="#ffffff" stroke="#d5e1d9" stroke-width="1.5"/>
+    <rect x="0" y="0" width="228" height="44" rx="8" fill="#2c7568"/>
+    <text x="114" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">JoplinPanes 多面板视图</text>
+    <text x="114" y="36" text-anchor="middle" fill="#d5e9e1" font-size="10">编辑模式 ⇄ 渲染模式实时切换</text>
+
+    <!-- Sub-box 1: Interactive Markdown -->
+    <rect x="12" y="56" width="204" height="98" rx="6" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+    <text x="22" y="74" fill="#1f514b" font-size="11" font-weight="700">正文修改与控件交互</text>
+    <text x="22" y="92" fill="#233c3a" font-size="10">• 编辑器直接修改 Markdown 原文</text>
+    <text x="22" y="108" fill="#233c3a" font-size="10">• 渲染态勾选 - [ ] / - [x] 任务项</text>
+    <text x="22" y="124" fill="#233c3a" font-size="10">• 渲染态点击 HTML checkbox / radio</text>
+    <text x="22" y="140" fill="#71867c" font-size="9.5">• 首次改动记录基线摘要 (baseHash)</text>
+
+    <!-- Sub-box 2: Shadow DOM Isolation -->
+    <rect x="12" y="166" width="204" height="104" rx="6" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+    <text x="22" y="184" fill="#1f514b" font-size="11" font-weight="700">Shadow DOM 独立渲染沙盒</text>
+    <text x="22" y="202" fill="#233c3a" font-size="10">• DOMPurify 清理危险标签与属性</text>
+    <text x="22" y="218" fill="#233c3a" font-size="10">• 笔记 &lt;style&gt; 与 Flex/Grid 面板内隔离</text>
+    <text x="22" y="234" fill="#233c3a" font-size="10">• 解析 :/id 附件图片与笔记内链</text>
+    <text x="22" y="250" fill="#71867c" font-size="9.5">• 无原子条件写，避免两端同时改同篇</text>
+  </g>
+
+  <!-- ================= CENTER NODE: LOCAL STORE & SYNC ENGINE ================= -->
+  <g transform="translate(286, 20)">
+    <rect x="0" y="0" width="308" height="284" rx="8" fill="#ffffff" stroke="#d5e1d9" stroke-width="1.5"/>
+    <rect x="0" y="0" width="308" height="44" rx="8" fill="#f3f6f3"/>
+    <line x1="0" y1="44" x2="308" y2="44" stroke="#d5e1d9" stroke-width="1"/>
+    <text x="154" y="21" text-anchor="middle" fill="#233c3a" font-size="13" font-weight="700">本地存储与同步调度 (Sync &amp; Store)</text>
+    <text x="154" y="36" text-anchor="middle" fill="#71867c" font-size="10">settings.json 原子替换写入 (权限 0600)</text>
+
+    <!-- Upload & Conflict Track -->
+    <rect x="12" y="56" width="284" height="114" rx="6" fill="#eef6f3" stroke="#81baa7" stroke-width="1.2"/>
+    <text x="22" y="74" fill="#1f514b" font-size="11" font-weight="700">① 本地落盘 + 每秒上传前比对</text>
+    <text x="22" y="92" fill="#233c3a" font-size="10">• 每次修改立即写入本地配置目录缓存</text>
+    <text x="22" y="108" fill="#233c3a" font-size="10">• 上传前先读取 Joplin 当前正文比对基线 (baseHash)：</text>
+    <text x="30" y="124" fill="#2c7568" font-size="9.5" font-weight="600">- 远端未变：执行 PUT 上传；若两份正文已一致则直接消警</text>
+    <text x="30" y="140" fill="#ad4c39" font-size="9.5" font-weight="600">- 远端已变：保留本地草稿并跳过该条，提示手动对照对齐</text>
+    <text x="22" y="156" fill="#71867c" font-size="9.5">• 离线或网络错误时保留本地草稿并在后续轮询中重试</text>
+
+    <!-- Pull Track -->
+    <rect x="12" y="180" width="284" height="90" rx="6" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1.2"/>
+    <text x="22" y="198" fill="#1f514b" font-size="11" font-weight="700">② 定时拉取与 10 秒编辑礼让</text>
+    <text x="22" y="216" fill="#233c3a" font-size="10">• 自动同步按分钟拉取当前已打开且无待传草稿的笔记</text>
+    <text x="22" y="232" fill="#2c7568" font-size="10" font-weight="600">• 最近 10 秒有本地修改时跳过自动拉取，待上传草稿不覆盖</text>
+    <text x="22" y="248" fill="#233c3a" font-size="10">• 手动「立即同步」先尝试上传待提交修改，成功后拉取</text>
+  </g>
+
+  <!-- ================= RIGHT NODE: JOPLIN DESKTOP DATA API ================= -->
+  <g transform="translate(632, 20)">
+    <rect x="0" y="0" width="228" height="284" rx="8" fill="#ffffff" stroke="#d5e1d9" stroke-width="1.5"/>
+    <rect x="0" y="0" width="228" height="44" rx="8" fill="#233c3a"/>
+    <text x="114" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Joplin 桌面端 (Data API)</text>
+    <text x="114" y="36" text-anchor="middle" fill="#a1d8c5" font-size="10">默认 http://127.0.0.1:41184</text>
+
+    <!-- Web Clipper Service -->
+    <rect x="12" y="56" width="204" height="98" rx="6" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+    <text x="22" y="74" fill="#1f514b" font-size="11" font-weight="700">Web Clipper 本地服务</text>
+    <text x="22" y="92" fill="#233c3a" font-size="10">• 在 Joplin 设置中启用 Web Clipper</text>
+    <text x="22" y="108" fill="#233c3a" font-size="10">• 复制授权 Token 填入 JoplinPanes</text>
+    <text x="22" y="124" fill="#233c3a" font-size="10">• 笔记仍由 Joplin 本地库管理与远端同步</text>
+    <text x="22" y="140" fill="#71867c" font-size="9.5">• 对照修改使两份正文一致即可解除冲突</text>
+
+    <!-- Endpoints -->
+    <rect x="12" y="166" width="204" height="104" rx="6" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+    <text x="22" y="184" fill="#1f514b" font-size="11" font-weight="700">Data API 能力调用</text>
+    <text x="22" y="202" fill="#233c3a" font-size="10">• 笔记本目录树按需展开 (/folders)</text>
+    <text x="22" y="218" fill="#233c3a" font-size="10">• 综合搜索与 32 位 ID 直达 (/search)</text>
+    <text x="22" y="234" fill="#233c3a" font-size="10">• 上传前读正文比对 &amp; PUT 更新 (/notes)</text>
+    <text x="22" y="250" fill="#233c3a" font-size="10">• 附件图片资源加载 (/resources)</text>
+  </g>
+
+  <!-- ================= ARROWS ================= -->
+  <!-- Left to Center (Edit) -->
+  <line x1="248" y1="112" x2="282" y2="112" stroke="#2c7568" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <!-- Center to Left (State Update) -->
+  <line x1="286" y1="224" x2="252" y2="224" stroke="#4f6d63" stroke-width="2" marker-end="url(#arrow-muted)"/>
+
+  <!-- Center to Right (GET body compare & PUT /notes/:id) -->
+  <line x1="594" y1="112" x2="628" y2="112" stroke="#2c7568" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <!-- Right to Center (GET /notes, /folders, /search) -->
+  <line x1="632" y1="224" x2="598" y2="224" stroke="#4f6d63" stroke-width="2" marker-end="url(#arrow-muted)"/>
+</svg>

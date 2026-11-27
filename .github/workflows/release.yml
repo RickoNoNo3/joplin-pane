@@ -1,0 +1,113 @@
+name: Build release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            name: linux-x64
+            target: --linux --x64
+            asset: dist/*.AppImage
+            executable: dist/linux-unpacked/joplin-panes
+          - os: windows-2025
+            name: windows-x64
+            target: --win --x64
+            asset: dist/*.exe
+            executable: dist/win-unpacked/JoplinPanes.exe
+          - os: macos-15
+            name: macos-arm64
+            target: --mac --arm64
+            asset: dist/*.dmg
+            executable: dist/mac-arm64/JoplinPanes.app/Contents/MacOS/JoplinPanes
+          - os: macos-15-intel
+            name: macos-x64
+            target: --mac --x64
+            asset: dist/*.dmg
+            executable: dist/mac/JoplinPanes.app/Contents/MacOS/JoplinPanes
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - if: matrix.name == 'linux-x64'
+        run: npm test
+      - name: Build Linux AppImage
+        if: matrix.name == 'linux-x64'
+        run: npm run package:release -- ${{ matrix.target }}
+      - name: Build Windows installer
+        if: matrix.name == 'windows-x64'
+        run: npm run package:release -- ${{ matrix.target }}
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+      - name: Build macOS disk image
+        if: runner.os == 'macOS'
+        run: npm run package:release -- ${{ matrix.target }}
+        env:
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      - name: Launch packaged Linux app
+        if: runner.os == 'Linux'
+        run: xvfb-run -a node tests/packaged.cjs "${{ matrix.executable }}"
+      - name: Launch packaged Windows or macOS app
+        if: runner.os != 'Linux'
+        run: node tests/packaged.cjs "${{ matrix.executable }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+      - if: matrix.name == 'linux-x64'
+        run: npm run package:npm
+      - if: matrix.name == 'linux-x64'
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm
+          path: dist/joplin-panes.tgz
+          if-no-files-found: error
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: release-${{ github.ref }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - name: Verify version and draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          test "$GITHUB_REF_NAME" = "v$version"
+          cd release-assets
+          sha256sum *.exe *.AppImage *.dmg joplin-panes.tgz > SHA256SUMS.txt
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
+            test "$draft" = true
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber *.exe *.AppImage *.dmg joplin-panes.tgz SHA256SUMS.txt

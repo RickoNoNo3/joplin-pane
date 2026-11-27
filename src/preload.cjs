@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('api',{invoke:(op,arg)=>ipcRenderer.invoke('invoke',op,arg).then(result=>{if(result?.__error)throw Error(result.message);return result}),subscribe:callback=>ipcRenderer.on('state',(_e,s)=>callback(s))});

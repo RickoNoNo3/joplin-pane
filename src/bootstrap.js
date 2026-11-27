@@ -1,0 +1,2 @@
+// Apply the creation-time theme before the stylesheet and page content can paint.
+(()=>{const query=new URLSearchParams(location.search);document.documentElement.lang=query.get('locale')||'en';document.documentElement.dir='ltr';const theme=query.get('theme');if(theme==='dark'||theme==='light')document.documentElement.dataset.theme=theme;document.documentElement.dataset.density=query.get('density')||'comfortable';document.documentElement.dataset.view=query.get('view')||'main'})();

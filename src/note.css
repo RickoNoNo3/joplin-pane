@@ -1,0 +1,10 @@
+/* This stylesheet and note-authored styles are scoped to one Markdown view. */
+:host{color:var(--text);color-scheme:inherit}.note-body{min-width:0;text-align:start}h1{font-size:27px}h2{font-size:21px}pre{direction:ltr;unicode-bidi:isolate;text-align:left;padding:14px;background:var(--code);overflow:auto}code{font-family:monospace;background:var(--code)}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid var(--border);padding:6px 12px}blockquote{border-inline-start:3px solid var(--accent);margin-inline-start:0;padding-inline-start:16px;color:var(--muted)}input{accent-color:var(--accent)}a{color:var(--accent-text)}
+
+.task-list-item{list-style-type:none}.task-list-item::marker{content:''}
+ul,ol{--list-indent:1.5em;margin-inline:0;padding-inline-start:var(--list-indent)}
+.task-list>.task-list-item{margin-inline-start:calc(-1 * var(--list-indent))}
+li .task-list>.task-list-item{margin-inline-start:0}
+.task-list-item>input[type=checkbox],.task-list-item>p>input[type=checkbox]{margin-inline-start:0}
+
+:where(p,li,h1,h2,h3,h4,h5,h6,td,th){unicode-bidi:plaintext}

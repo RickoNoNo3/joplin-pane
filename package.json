@@ -1,0 +1,57 @@
+{
+  "name": "joplin-panes",
+  "version": "1.0.0",
+  "description": "Joplin 多面板 Markdown 工作台",
+  "main": "src/main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "test:ui": "node tests/ui.cjs",
+    "package": "electron-builder --dir",
+    "package:release": "electron-builder --publish never",
+    "package:npm": "node scripts/package-npm.cjs",
+    "test:appearance": "node tests/appearance.cjs",
+    "test:resize": "node tests/resize.cjs",
+    "test:lists": "node tests/lists.cjs",
+    "test:windows": "node tests/windows.cjs",
+    "test:compact-menu": "node tests/compact-menu.cjs",
+    "test:tabs": "node tests/tabs.cjs",
+    "test:identity": "node tests/identity.cjs",
+    "test:i18n": "node tests/i18n.cjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.3.0",
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "electron": "45.3.3",
+    "electron-builder": "^26.0.12",
+    "playwright": "^1.56.0"
+  },
+  "build": {
+    "appId": "org.joplinpanes.desktop",
+    "productName": "JoplinPanes",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png",
+      "category": "Office"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.png"
+    }
+  }
+}

@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <!-- Background -->
+  <rect x="0" y="0" width="880" height="340" rx="12" fill="#e9efec" stroke="#c8d6ce" stroke-width="1.5"/>
+
+  <!-- ================= CARD 1: DROP ZONES ================= -->
+  <g transform="translate(22, 20)">
+    <rect x="0" y="0" width="264" height="300" rx="8" fill="#ffffff" stroke="#d5e1d9" stroke-width="1.5"/>
+    <rect x="0" y="0" width="264" height="48" rx="8" fill="#f3f6f3"/>
+    <line x1="0" y1="48" x2="264" y2="48" stroke="#d5e1d9" stroke-width="1"/>
+    <circle cx="22" cy="24" r="11" fill="#2c7568"/>
+    <text x="22" y="28" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">1</text>
+    <text x="40" y="22" fill="#233c3a" font-size="13" font-weight="700">拖拽标签触发五向热区</text>
+    <text x="40" y="38" fill="#71867c" font-size="11">拖住标签标题或右侧留白即可移动</text>
+
+    <!-- Simulated Pane -->
+    <g transform="translate(18, 62)">
+      <rect x="0" y="0" width="228" height="196" fill="#ffffff" stroke="#b8cbc0" stroke-width="1.5"/>
+      <!-- Tab Bar -->
+      <rect x="0" y="0" width="228" height="28" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+      <rect x="0" y="0" width="106" height="28" fill="#ffffff" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="8" y="18" fill="#1f514b" font-size="11" font-weight="600">工作计划</text>
+      <rect x="58" y="6" width="24" height="16" rx="3" fill="#e3efea" stroke="#81baa7" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="70" y="17" text-anchor="middle" fill="#2c7568" font-size="9">留白</text>
+      <text x="94" y="18" fill="#71867c" font-size="11">×</text>
+      <text x="118" y="18" fill="#71867c" font-size="10">← 停靠标签栏排序</text>
+
+      <!-- Pane Body Drop Zones (y=28..196, height=168, width=228) -->
+      <!-- Top 24% (height 40) -->
+      <polygon points="0,28 228,28 173,68 55,68" fill="#e3efea" stroke="#2c7568" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="114" y="52" text-anchor="middle" fill="#1f514b" font-size="10" font-weight="600">上边缘 24% · 向上拆分</text>
+
+      <!-- Bottom 24% (height 40) -->
+      <polygon points="55,156 173,156 228,196 0,196" fill="#e3efea" stroke="#2c7568" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="114" y="181" text-anchor="middle" fill="#1f514b" font-size="10" font-weight="600">下边缘 24% · 向下拆分</text>
+
+      <!-- Left 24% (width 55) -->
+      <polygon points="0,28 55,68 55,156 0,196" fill="#d5e9e1" stroke="#2c7568" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="27" y="108" text-anchor="middle" fill="#1f514b" font-size="10" font-weight="600">左 24%</text>
+      <text x="27" y="122" text-anchor="middle" fill="#2c7568" font-size="9">左拆分</text>
+
+      <!-- Right 24% (width 55) -->
+      <polygon points="228,28 173,68 173,156 228,196" fill="#d5e9e1" stroke="#2c7568" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="201" y="108" text-anchor="middle" fill="#1f514b" font-size="10" font-weight="600">右 24%</text>
+      <text x="201" y="122" text-anchor="middle" fill="#2c7568" font-size="9">右拆分</text>
+
+      <!-- Center 52% -->
+      <rect x="55" y="68" width="118" height="88" fill="#ffffff" stroke="#2c7568" stroke-width="1.5"/>
+      <text x="114" y="106" text-anchor="middle" fill="#233c3a" font-size="11" font-weight="700">中央 52% 区域</text>
+      <text x="114" y="124" text-anchor="middle" fill="#2c7568" font-size="10">合并为当前面板标签</text>
+    </g>
+
+    <text x="132" y="280" text-anchor="middle" fill="#71867c" font-size="11">单标签向自身边缘拖拽时保持原状不误拆</text>
+  </g>
+
+  <!-- ================= CARD 2: IRREGULAR RECURSIVE GRID ================= -->
+  <g transform="translate(308, 20)">
+    <rect x="0" y="0" width="264" height="300" rx="8" fill="#ffffff" stroke="#d5e1d9" stroke-width="1.5"/>
+    <rect x="0" y="0" width="264" height="48" rx="8" fill="#f3f6f3"/>
+    <line x1="0" y1="48" x2="264" y2="48" stroke="#d5e1d9" stroke-width="1"/>
+    <circle cx="22" cy="24" r="11" fill="#2c7568"/>
+    <text x="22" y="28" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">2</text>
+    <text x="40" y="22" fill="#233c3a" font-size="13" font-weight="700">局部递归拆分不规则网格</text>
+    <text x="40" y="38" fill="#71867c" font-size="11">只替换目标面板，不打乱相邻分栏</text>
+
+    <!-- 4-Pane Irregular Grid -->
+    <g transform="translate(18, 62)">
+      <!-- Top-Left Pane 1 -->
+      <rect x="0" y="0" width="64" height="94" fill="#ffffff" stroke="#b8cbc0" stroke-width="1.2"/>
+      <rect x="0" y="0" width="64" height="20" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="6" y="14" fill="#1f514b" font-size="9" font-weight="600">工作计划</text>
+      <rect x="8" y="30" width="8" height="8" rx="1.5" fill="#2c7568"/>
+      <line x1="20" y1="34" x2="54" y2="34" stroke="#71867c" stroke-width="2" stroke-linecap="round"/>
+      <rect x="8" y="46" width="8" height="8" rx="1.5" fill="none" stroke="#2c7568" stroke-width="1.2"/>
+      <line x1="20" y1="50" x2="48" y2="50" stroke="#9aaca3" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Active Dragging Divider (Vertical) -->
+      <rect x="66" y="0" width="5" height="94" fill="#2c7568"/>
+      <circle cx="68.5" cy="47" r="7" fill="#2c7568"/>
+      <text x="68.5" y="50" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">↔</text>
+
+      <!-- Top-Left Pane 2 (Newly Split) -->
+      <rect x="73" y="0" width="65" height="94" fill="#f7fbf9" stroke="#2c7568" stroke-width="1.5"/>
+      <rect x="73" y="0" width="65" height="20" fill="#d5e9e1" stroke="#2c7568" stroke-width="1"/>
+      <text x="79" y="14" fill="#1f514b" font-size="9" font-weight="700">项目记录</text>
+      <text x="105.5" y="54" text-anchor="middle" fill="#2c7568" font-size="9" font-weight="600">局部新增分栏</text>
+      <text x="105.5" y="68" text-anchor="middle" fill="#71867c" font-size="8">10%–90% 比例</text>
+
+      <!-- Horizontal Divider on Left Column -->
+      <rect x="0" y="96" width="138" height="4" fill="#d5e1d9"/>
+
+      <!-- Bottom-Left Pane 3 -->
+      <rect x="0" y="102" width="138" height="94" fill="#ffffff" stroke="#b8cbc0" stroke-width="1.2"/>
+      <rect x="0" y="102" width="138" height="20" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="8" y="116" fill="#1f514b" font-size="9" font-weight="600">阅读清单</text>
+      <text x="69" y="154" text-anchor="middle" fill="#71867c" font-size="10">下方分栏保持完整宽度</text>
+
+      <!-- Main Vertical Divider -->
+      <rect x="140" y="0" width="4" height="196" fill="#d5e1d9"/>
+
+      <!-- Right Full-Height Pane 4 -->
+      <rect x="146" y="0" width="82" height="196" fill="#ffffff" stroke="#b8cbc0" stroke-width="1.2"/>
+      <rect x="146" y="0" width="82" height="20" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="154" y="14" fill="#1f514b" font-size="9" font-weight="600">研究笔记</text>
+      <text x="187" y="98" text-anchor="middle" fill="#71867c" font-size="10">右侧全高分栏</text>
+      <text x="187" y="114" text-anchor="middle" fill="#71867c" font-size="9">不受左侧拆分影响</text>
+    </g>
+
+    <text x="132" y="280" text-anchor="middle" fill="#71867c" font-size="11">分隔线支持鼠标拖拽与方向键（±3%）调节</text>
+  </g>
+
+  <!-- ================= CARD 3: AUTO COLLAPSE & ADAPTIVE TABS ================= -->
+  <g transform="translate(594, 20)">
+    <rect x="0" y="0" width="264" height="300" rx="8" fill="#ffffff" stroke="#d5e1d9" stroke-width="1.5"/>
+    <rect x="0" y="0" width="264" height="48" rx="8" fill="#f3f6f3"/>
+    <line x1="0" y1="48" x2="264" y2="48" stroke="#d5e1d9" stroke-width="1"/>
+    <circle cx="22" cy="24" r="11" fill="#2c7568"/>
+    <text x="22" y="28" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3</text>
+    <text x="40" y="22" fill="#233c3a" font-size="13" font-weight="700">空格自动折叠与自适应标签</text>
+    <text x="40" y="38" fill="#71867c" font-size="11">随面板宽度自动切换两种标签排布</text>
+
+    <g transform="translate(18, 62)">
+      <!-- Adaptive Tab Mode A: Intrinsic width -->
+      <text x="0" y="12" fill="#233c3a" font-size="11" font-weight="600">空间充足：按标题宽度延展 + 底板留白</text>
+      <rect x="0" y="18" width="228" height="28" fill="#f3f6f3" stroke="#b8cbc0" stroke-width="1.2"/>
+      <rect x="0" y="18" width="82" height="28" fill="#ffffff" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="7" y="36" fill="#1f514b" font-size="10" font-weight="600">工作计划</text>
+      <text x="70" y="36" fill="#71867c" font-size="10">×</text>
+      <rect x="82" y="18" width="76" height="28" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="89" y="36" fill="#71867c" font-size="10">周报</text>
+      <text x="146" y="36" fill="#71867c" font-size="10">×</text>
+      <text x="193" y="36" text-anchor="middle" fill="#71867c" font-size="9">底板留白</text>
+
+      <!-- Adaptive Tab Mode B: Equal width -->
+      <text x="0" y="68" fill="#233c3a" font-size="11" font-weight="600">空间受限：全员等分占满 + 省略号截断</text>
+      <rect x="0" y="74" width="228" height="28" fill="#f3f6f3" stroke="#b8cbc0" stroke-width="1.2"/>
+      <rect x="0" y="74" width="76" height="28" fill="#ffffff" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="6" y="92" fill="#1f514b" font-size="10" font-weight="600">架构设计…</text>
+      <text x="64" y="92" fill="#71867c" font-size="10">×</text>
+      <rect x="76" y="74" width="76" height="28" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="82" y="92" fill="#71867c" font-size="10">会议纪要…</text>
+      <text x="140" y="92" fill="#71867c" font-size="10">×</text>
+      <rect x="152" y="74" width="76" height="28" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1"/>
+      <text x="158" y="92" fill="#71867c" font-size="10">阅读清单…</text>
+      <text x="216" y="92" fill="#71867c" font-size="10">×</text>
+
+      <!-- Auto-Collapse Box -->
+      <rect x="0" y="118" width="228" height="78" rx="6" fill="#f3f6f3" stroke="#d5e1d9" stroke-width="1.2"/>
+      <text x="14" y="138" fill="#1f514b" font-size="11" font-weight="700">空面板自动回收</text>
+      <text x="14" y="156" fill="#233c3a" font-size="10">• 移走或关闭面板内最后一个标签时，空格即刻折叠</text>
+      <text x="14" y="172" fill="#233c3a" font-size="10">• 相邻面板自动接管空间，窗口缩放按各层比例分摊</text>
+      <text x="14" y="188" fill="#2c7568" font-size="10" font-weight="600">• 关闭标签仅移出工作台，Joplin 中的原笔记完好保留</text>
+    </g>
+
+    <text x="132" y="280" text-anchor="middle" fill="#71867c" font-size="11">支持设置列表 Ctrl/Shift 多选与 Delete 批量关闭</text>
+  </g>
+</svg>
