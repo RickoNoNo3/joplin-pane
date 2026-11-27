@@ -4,6 +4,8 @@
   <p><strong>把 Joplin 笔记铺满桌面 —— 可拖拽分栏、在预览里直接勾选待办的多面板工作台</strong></p>
   <p>
     <a href="https://github.com/RickoNoNo3/joplin-pane/releases/latest"><strong>下载最新版（GitHub Releases）</strong></a>
+    ·
+    <a href="README_EN.md"><strong>English</strong></a>
     <br>
     <sub>Windows x64 (<code>.exe</code>) · macOS Apple Silicon (<code>arm64.dmg</code>) · macOS Intel (<code>x64.dmg</code>) · Linux x86_64 (<code>.AppImage</code>)</sub>
   </p>
@@ -13,7 +15,7 @@
   <img src="docs/images/workspace.png" alt="JoplinPanes 多面板工作台实拍" width="100%">
 </p>
 
-Joplin 桌面端一次只能看一篇笔记。**JoplinPanes** 连接本机 Joplin，让你把参考资料、项目记录与今日待办同时铺在一个窗口里对照推进：
+**JoplinPanes** 连接本机 Joplin，把常来回切换的参考资料、项目记录与今日待办并排列在同一工作台里对照推进：
 
 - **拖拽标签自由分栏**：按住标签拖向面板四周即可上下左右拆分，拖向中央合并为多标签页；移走或关闭最后一个标签自动收起空面板（仅移出工作台，Joplin 原笔记完好保留）。
 - **预览态直接勾选回写**：无需切回源码，在阅读视图中直接点击勾选待办与选项，改动自动写回 Joplin；随时一键切换编辑与预览，支持笔记内链跳转与附件图片显示。
@@ -25,6 +27,17 @@ Joplin 桌面端一次只能看一篇笔记。**JoplinPanes** 连接本机 Jopli
 
 ## 安装与启动
 
+### npm 全局安装
+
+需 Node.js（`>= 22.12.0`）环境，一行命令全局安装，随后运行 `joplin-panes` 启动（首次启动时联网下载 Electron 运行时）：
+
+```sh
+npm install -g https://github.com/RickoNoNo3/joplin-pane/releases/latest/download/joplin-panes.tgz
+joplin-panes
+```
+
+### 桌面安装包（Binary）
+
 直接从 [GitHub Releases 最新版](https://github.com/RickoNoNo3/joplin-pane/releases/latest) 下载对应系统的安装包：
 
 - **Windows x64**：下载 `*-win-x64.exe` 安装程序，双击运行。
@@ -32,13 +45,6 @@ Joplin 桌面端一次只能看一篇笔记。**JoplinPanes** 连接本机 Jopli
 - **Linux x86_64**：下载 `*-linux-x86_64.AppImage`，赋予可执行权限（`chmod +x`）后直接运行。
 
 > 注：当前发行包未配置 Windows 代码签名证书，macOS 包未做 Apple 公证（Notarization）。
-
-**已有 Node.js（`>= 22.12.0`）环境**，也可通过 npm 一行命令全局安装（首次启动时联网下载 Electron 运行时）：
-
-```sh
-npm install -g https://github.com/RickoNoNo3/joplin-pane/releases/latest/download/joplin-panes.tgz
-joplin-panes
-```
 
 ## 30 秒连上 Joplin
 
