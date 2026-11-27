@@ -56,7 +56,11 @@ jobs:
           WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
       - name: Build macOS disk image
         if: runner.os == 'macOS'
-        run: npm run package:release -- ${{ matrix.target }}
+        run: |
+          if [ -z "$CSC_LINK" ]; then
+            unset CSC_LINK CSC_KEY_PASSWORD
+          fi
+          npm run package:release -- ${{ matrix.target }}
         env:
           CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
@@ -106,7 +110,10 @@ jobs:
           cd release-assets
           sha256sum *.exe *.AppImage *.dmg joplin-panes.tgz > SHA256SUMS.txt
           if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
-            test "$draft" = true
+            if [ "$draft" != true ]; then
+              echo "Release $GITHUB_REF_NAME is already published; leaving it untouched."
+              exit 0
+            fi
           else
             gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes
           fi
