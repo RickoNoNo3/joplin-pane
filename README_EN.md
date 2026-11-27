@@ -33,7 +33,7 @@
 With Node.js (`>= 22.12.0`) installed, install globally with a single command, then run `joplin-panes` to launch (downloads the Electron runtime on first launch):
 
 ```sh
-npm install -g https://github.com/RickoNoNo3/joplin-pane/releases/latest/download/joplin-panes.tgz
+npm install -g joplin-panes
 joplin-panes
 ```
 

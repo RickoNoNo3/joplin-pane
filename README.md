@@ -33,7 +33,7 @@
 需 Node.js（`>= 22.12.0`）环境，一行命令全局安装，随后运行 `joplin-panes` 启动（首次启动时联网下载 Electron 运行时）：
 
 ```sh
-npm install -g https://github.com/RickoNoNo3/joplin-pane/releases/latest/download/joplin-panes.tgz
+npm install -g joplin-panes
 joplin-panes
 ```
 
