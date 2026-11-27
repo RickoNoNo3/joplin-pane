@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const output = path.join(root, 'dist');
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'joplin-panes-npm-'));
-const { name, version, description, main, engines, dependencies } = require('../package.json');
+const { name, version, description, repository, main, engines, dependencies } = require('../package.json');
 const { packages } = require('../package-lock.json');
 
 try {
@@ -15,7 +15,7 @@ try {
     [...Object.keys(dependencies), 'electron'].map(name => [name, packages[`node_modules/${name}`].version])
   );
   fs.writeFileSync(path.join(stage, 'package.json'), JSON.stringify({
-    name, version, description, main, engines,
+    name, version, description, repository, main, engines,
     bin: { 'joplin-panes': 'launch.cjs' },
     dependencies: runtime
   }, null, 2));

@@ -1,7 +1,11 @@
 {
   "name": "joplin-panes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Joplin 多面板 Markdown 工作台",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RickoNoNo3/joplin-pane.git"
+  },
   "main": "src/main.cjs",
   "engines": {
     "node": ">=22.12.0"
