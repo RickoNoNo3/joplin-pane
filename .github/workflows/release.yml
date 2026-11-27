@@ -69,9 +69,11 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       - name: Launch packaged Linux app
         if: runner.os == 'Linux'
+        timeout-minutes: 3
         run: xvfb-run -a node tests/packaged.cjs "${{ matrix.executable }}"
       - name: Launch packaged Windows or macOS app
         if: runner.os != 'Linux'
+        timeout-minutes: 3
         run: node tests/packaged.cjs "${{ matrix.executable }}"
       - uses: actions/upload-artifact@v4
         with:

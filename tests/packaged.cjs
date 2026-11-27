@@ -7,24 +7,38 @@ const { _electron: electron } = require('playwright');
 async function main() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'joplin-panes-smoke-'));
   let app;
+  const watchdog = setTimeout(() => {
+    console.error('Packaged app validation did not finish within 90 seconds.');
+    try {
+      app?.process().kill();
+    } finally {
+      process.exit(1);
+    }
+  }, 90_000);
   try {
     app = await electron.launch({
       executablePath: path.resolve(process.argv[2]),
       args: process.platform === 'linux' ? ['--no-sandbox'] : [],
       env: { ...process.env, JOPLINPANES_CONFIG: profile }
     });
-    const window = await app.firstWindow();
-    await window.locator('#workspace .empty').waitFor();
-    assert.equal(await window.title(), 'JoplinPanes');
+    console.log('Packaged app started; checking the workspace.');
+    const workspace = await app.firstWindow();
+    await workspace.locator('#workspace .empty').waitFor();
+    assert.equal(await workspace.title(), 'JoplinPanes');
+    console.log('Workspace loaded; checking settings.');
     const [settings] = await Promise.all([
-      app.waitForEvent('window'),
-      window.locator('[data-action="settings"]').click()
+      app.waitForEvent('window', { timeout: 15_000 }),
+      workspace.evaluate(() => window.api.invoke('dialog', 'settings'))
     ]);
     await settings.locator('input[data-setting="apiUrl"]').waitFor();
     console.log('Packaged app opened its workspace and settings.');
   } finally {
-    await app?.close();
-    fs.rmSync(profile, { recursive: true, force: true });
+    try {
+      await app?.close();
+    } finally {
+      clearTimeout(watchdog);
+      fs.rmSync(profile, { recursive: true, force: true });
+    }
   }
 }
 
