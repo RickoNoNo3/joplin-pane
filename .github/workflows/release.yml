@@ -107,8 +107,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(node -p 'require("./package.json").version')
-          test "$GITHUB_REF_NAME" = "v$version"
+          npm run version:check -- "$GITHUB_REF_NAME"
           cd release-assets
           sha256sum *.exe *.AppImage *.dmg joplin-panes.tgz > SHA256SUMS.txt
           if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then

@@ -17,7 +17,7 @@ function t(key,values){return I18n.t(locale(),key,values)}
 function errorMessage(e){return t(e.key||'operationFailed',e.values)}
 function editItems(){return [{role:'undo',label:t('undo')},{role:'redo',label:t('redo')},{type:'separator'},{role:'cut',label:t('cut')},{role:'copy',label:t('copy')},{role:'paste',label:t('paste')},{type:'separator'},{role:'selectAll',label:t('selectAll')}]}
 function refreshMenus(){Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'JoplinPanes',submenu:[{label:t('showApp'),click:()=>{win?.show();win?.focus()}},{type:'separator'},{role:'quit',label:t('quit')}]},{label:t('editMenu'),submenu:editItems()}]));if(tray)tray.setContextMenu(Menu.buildFromTemplate([{label:t('showApp'),click:()=>{win.show();win.focus()}},{label:t('syncNow'),click:()=>sync.pull(true)},{label:t('quit'),click:()=>app.quit()}]))}
-function snapshot(){return {...store.data,locale:locale(),token:store.data.token,status:sync.status(),configDir:dir}}
+function snapshot(){return {...store.data,locale:locale(),token:store.data.token,status:sync.status(),configDir:dir,appVersion:app.getVersion()}}
 function initialTheme(){return nativeTheme.shouldUseDarkColors?'dark':'light'}
 function backgroundColor(){return initialTheme()==='dark'?'#181c1b':'#e9efec'}
 function syncNativeTheme(){if(nativeTheme.themeSource!==store.data.appearance)nativeTheme.themeSource=store.data.appearance;for(const w of BrowserWindow.getAllWindows())w.setBackgroundColor(backgroundColor())}
