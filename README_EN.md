@@ -1,9 +1,13 @@
 <div align="center">
   <img src="assets/icon.png" alt="JoplinPanes" width="72" height="72">
   <h1>JoplinPanes</h1>
-  <p><strong>Spread your Joplin notes across the desktop — a multi-pane workspace with drag-and-drop splits and interactive preview checklists</strong></p>
   <p>
-    🌐 <a href="README.md"><strong>简体中文 README</strong></a> &nbsp;|&nbsp; <strong>English</strong>
+    <strong>把多篇 Joplin 笔记并排铺上桌面，告别单篇来回切换 —— 直连本机 Joplin，可拖拽自由分栏、在预览里直接勾选待办并自动写回的多面板工作台</strong>
+    <br>
+    <strong>Put multiple Joplin notes side by side on your desktop and stop switching back and forth — a multi-pane workspace for local Joplin with drag-and-drop splits and interactive preview checklists that write right back</strong>
+  </p>
+  <p>
+    🌐 <a href="README.md"><strong>← 简体中文 README</strong></a> &nbsp;|&nbsp; <strong>English</strong>
   </p>
   <p>
     <a href="https://github.com/RickoNoNo3/joplin-pane/releases/latest"><strong>Download Latest Release (GitHub Releases)</strong></a>

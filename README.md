@@ -1,7 +1,11 @@
 <div align="center">
   <img src="assets/icon.png" alt="JoplinPanes" width="72" height="72">
   <h1>JoplinPanes</h1>
-  <p><strong>把 Joplin 笔记铺满桌面 —— 可拖拽分栏、在预览里直接勾选待办的多面板工作台</strong></p>
+  <p>
+    <strong>把多篇 Joplin 笔记并排铺上桌面，告别单篇来回切换 —— 直连本机 Joplin，可拖拽自由分栏、在预览里直接勾选待办并自动写回的多面板工作台</strong>
+    <br>
+    <strong>Put multiple Joplin notes side by side on your desktop and stop switching back and forth — a multi-pane workspace for local Joplin with drag-and-drop splits and interactive preview checklists that write right back</strong>
+  </p>
   <p>
     🌐 <strong>简体中文</strong> &nbsp;|&nbsp; <a href="README_EN.md"><strong>English README →</strong></a>
   </p>
